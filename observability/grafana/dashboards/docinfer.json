@@ -1,0 +1,14 @@
+{
+  "title": "DocInfer", "uid": "docinfer", "schemaVersion": 39, "version": 1,
+  "time": {"from": "now-1h", "to": "now"},
+  "panels": [
+    {"id": 1, "title": "Gateway requests / second", "type": "timeseries", "gridPos": {"x": 0, "y": 0, "w": 12, "h": 8}, "datasource": {"type": "prometheus", "uid": "prometheus"}, "targets": [{"expr": "sum(rate(docinfer_requests_total[5m]))", "refId": "A"}]},
+    {"id": 2, "title": "Gateway p95 / p99 seconds", "type": "timeseries", "gridPos": {"x": 12, "y": 0, "w": 12, "h": 8}, "datasource": {"type": "prometheus", "uid": "prometheus"}, "targets": [{"expr": "histogram_quantile(0.95, sum by (le) (rate(docinfer_request_seconds_bucket[5m])))", "refId": "A"}, {"expr": "histogram_quantile(0.99, sum by (le) (rate(docinfer_request_seconds_bucket[5m])))", "refId": "B"}]},
+    {"id": 3, "title": "vLLM running / waiting", "type": "timeseries", "gridPos": {"x": 0, "y": 8, "w": 12, "h": 8}, "datasource": {"type": "prometheus", "uid": "prometheus"}, "targets": [{"expr": "sum(vllm:num_requests_running)", "refId": "A"}, {"expr": "sum(vllm:num_requests_waiting)", "refId": "B"}]},
+    {"id": 4, "title": "KV cache utilization", "type": "timeseries", "gridPos": {"x": 12, "y": 8, "w": 12, "h": 8}, "datasource": {"type": "prometheus", "uid": "prometheus"}, "targets": [{"expr": "vllm:gpu_cache_usage_perc", "refId": "A"}]},
+    {"id": 5, "title": "GPU compute activity / VRAM fraction", "type": "timeseries", "gridPos": {"x": 0, "y": 16, "w": 12, "h": 8}, "datasource": {"type": "prometheus", "uid": "prometheus"}, "targets": [{"expr": "docinfer_gpu_utilization_ratio", "refId": "A"}, {"expr": "docinfer_gpu_memory_used_bytes / docinfer_gpu_memory_total_bytes", "refId": "B"}]},
+    {"id": 6, "title": "Output tokens / second", "type": "timeseries", "gridPos": {"x": 12, "y": 16, "w": 12, "h": 8}, "datasource": {"type": "prometheus", "uid": "prometheus"}, "targets": [{"expr": "sum(rate(vllm:generation_tokens_total[5m]))", "refId": "A"}]},
+    {"id": 7, "title": "vLLM TTFT p95 seconds", "type": "timeseries", "gridPos": {"x": 0, "y": 24, "w": 12, "h": 8}, "datasource": {"type": "prometheus", "uid": "prometheus"}, "targets": [{"expr": "histogram_quantile(0.95, sum by (le) (rate(vllm:time_to_first_token_seconds_bucket[5m])))", "refId": "A"}]},
+    {"id": 8, "title": "Gateway errors / timeouts per second", "type": "timeseries", "gridPos": {"x": 12, "y": 24, "w": 12, "h": 8}, "datasource": {"type": "prometheus", "uid": "prometheus"}, "targets": [{"expr": "sum(rate(docinfer_requests_total{status=~\"5..\"}[5m]))", "refId": "A"}, {"expr": "sum(rate(docinfer_requests_total{status=\"504\"}[5m]))", "refId": "B"}]}
+  ]
+}

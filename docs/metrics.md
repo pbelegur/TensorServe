@@ -1,0 +1,7 @@
+# Metrics
+
+`docinfer_requests_total` counts gateway HTTP responses by route and status; rate indicates demand and error rates. `docinfer_request_seconds` is a gateway latency histogram, including processing and waiting; histogram quantiles are approximate. A 504 count tracks gateway deadline responses, not all upstream timeouts.
+
+The NVML exporter uses GPU index labels and exposes `docinfer_gpu_exporter_up` (NVML scrape success), `docinfer_gpu_memory_{total,used,free}_bytes` (VRAM capacity), `docinfer_gpu_utilization_ratio` (fraction of sampling period executing GPU work), `docinfer_gpu_memory_utilization_ratio` (fraction of sampling period memory interface was active, not bandwidth percentage), `docinfer_gpu_temperature_celsius`, `docinfer_gpu_power_watts`, and `docinfer_gpu_clock_hertz`. Unsupported readings are omitted, not reported as zero. GPU indices can change on reboot. GPU active time, allocated VRAM, and memory bandwidth are different quantities.
+
+vLLM 0.8.5 metrics used in the dashboard include `vllm:num_requests_running`, `vllm:num_requests_waiting`, `vllm:gpu_cache_usage_perc`, `vllm:generation_tokens_total`, and `vllm:time_to_first_token_seconds_bucket`. The engine's TTFT excludes gateway processing. See the [versioned metrics reference](https://docs.vllm.ai/en/v0.8.5/serving/metrics.html). Engine mode and version can affect availability. Scrape targets, alert thresholds and dashboard queries require validation on the target host; a missing metric is not evidence of zero load.

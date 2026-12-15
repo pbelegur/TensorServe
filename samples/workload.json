@@ -1,0 +1,6 @@
+{
+  "version": 1,
+  "prompt": "Synthetic report: two requests timed out.",
+  "max_tokens": 128,
+  "sampling": "greedy"
+}

@@ -1,0 +1,28 @@
+groups:
+  - name: docinfer
+    rules:
+      - alert: InferenceUnavailable
+        expr: up{job="vllm"} == 0
+        for: 2m
+        labels: {severity: warning}
+        annotations: {summary: "vLLM scrape unavailable"}
+      - alert: InferenceQueueGrowing
+        expr: vllm:num_requests_waiting > 10
+        for: 5m
+        labels: {severity: warning}
+        annotations: {summary: "vLLM queue sustained above 10"}
+      - alert: GatewayErrors
+        expr: sum(rate(docinfer_requests_total{status=~"5.."}[5m])) / clamp_min(sum(rate(docinfer_requests_total[5m])), 0.001) > 0.05
+        for: 5m
+        labels: {severity: warning}
+        annotations: {summary: "Gateway error rate above 5%"}
+      - alert: GPUMemoryPressure
+        expr: docinfer_gpu_memory_used_bytes / docinfer_gpu_memory_total_bytes > 0.9
+        for: 5m
+        labels: {severity: warning}
+        annotations: {summary: "GPU VRAM utilization above 90%"}
+      - alert: GatewayHighLatency
+        expr: histogram_quantile(0.95, sum by (le) (rate(docinfer_request_seconds_bucket[5m]))) > 30
+        for: 5m
+        labels: {severity: warning}
+        annotations: {summary: "Gateway p95 exceeds 30 seconds"}

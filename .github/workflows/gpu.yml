@@ -1,0 +1,12 @@
+name: Optional GPU tests
+on:
+  workflow_dispatch:
+jobs:
+  cuda:
+    runs-on: [self-hosted, linux, gpu]
+    steps:
+      - uses: actions/checkout@v4
+      - run: nvidia-smi
+      - run: cmake -S cuda -B build/cuda -DCMAKE_BUILD_TYPE=Release
+      - run: cmake --build build/cuda -j
+      - run: ctest --test-dir build/cuda --output-on-failure

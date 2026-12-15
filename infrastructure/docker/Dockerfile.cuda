@@ -1,0 +1,6 @@
+FROM nvidia/cuda:12.4.1-devel-ubuntu22.04
+RUN apt-get update && apt-get install -y --no-install-recommends cmake g++ && rm -rf /var/lib/apt/lists/*
+WORKDIR /src
+COPY cuda /src/cuda
+RUN cmake -S cuda -B /build -DCMAKE_BUILD_TYPE=Release -DCMAKE_CUDA_ARCHITECTURES="75;80;86;89" && cmake --build /build -j
+ENTRYPOINT ["/build/matmul"]
