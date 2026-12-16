@@ -1,0 +1,327 @@
+{
+  "summary": {
+    "documents": 6,
+    "successful_requests": 6,
+    "failed_requests": 0,
+    "exact_documents": 1,
+    "matched_pairs": 7,
+    "expected_pairs": 15,
+    "predicted_pairs_from_successes": 15,
+    "precision_on_successes": 0.4666666666666667,
+    "recall_all_documents": 0.4666666666666667
+  },
+  "cases": [
+    {
+      "id": "incident",
+      "expected": [
+        {
+          "type": "Service",
+          "value": "Payments"
+        },
+        {
+          "type": "Priority",
+          "value": "P1"
+        },
+        {
+          "type": "MTTR",
+          "value": "18 minutes"
+        }
+      ],
+      "status": "ok",
+      "model": "Qwen/Qwen2.5-0.5B-Instruct",
+      "actual": [
+        {
+          "type": "Priority",
+          "value": "P1"
+        },
+        {
+          "type": "MTTR",
+          "value": "18 minutes"
+        }
+      ],
+      "score": {
+        "matched": 2,
+        "expected": 3,
+        "predicted": 2,
+        "missing": [
+          {
+            "type": "Service",
+            "value": "Payments"
+          }
+        ],
+        "extra": [],
+        "exact": false
+      },
+      "values_not_in_source": []
+    },
+    {
+      "id": "invoice",
+      "expected": [
+        {
+          "type": "Invoice ID",
+          "value": "INV-0042"
+        },
+        {
+          "type": "Amount",
+          "value": "$1,250.00"
+        },
+        {
+          "type": "Due date",
+          "value": "2026-01-05"
+        }
+      ],
+      "status": "ok",
+      "model": "Qwen/Qwen2.5-0.5B-Instruct",
+      "actual": [
+        {
+          "type": "invoice_id",
+          "value": "INV-0042"
+        },
+        {
+          "type": "amount",
+          "value": "$1,250.00"
+        },
+        {
+          "type": "due_date",
+          "value": "2026-01-05"
+        }
+      ],
+      "score": {
+        "matched": 0,
+        "expected": 3,
+        "predicted": 3,
+        "missing": [
+          {
+            "type": "Amount",
+            "value": "$1,250.00"
+          },
+          {
+            "type": "Due date",
+            "value": "2026-01-05"
+          },
+          {
+            "type": "Invoice ID",
+            "value": "INV-0042"
+          }
+        ],
+        "extra": [
+          {
+            "type": "amount",
+            "value": "$1,250.00"
+          },
+          {
+            "type": "due_date",
+            "value": "2026-01-05"
+          },
+          {
+            "type": "invoice_id",
+            "value": "INV-0042"
+          }
+        ],
+        "exact": false
+      },
+      "values_not_in_source": []
+    },
+    {
+      "id": "repeated_fields",
+      "expected": [
+        {
+          "type": "Owner",
+          "value": "Ana Lee"
+        },
+        {
+          "type": "Owner",
+          "value": "Bo Chen"
+        },
+        {
+          "type": "Status",
+          "value": "In Review"
+        }
+      ],
+      "status": "ok",
+      "model": "Qwen/Qwen2.5-0.5B-Instruct",
+      "actual": [
+        {
+          "type": "Owner",
+          "value": "Ana Lee"
+        },
+        {
+          "type": "Owner",
+          "value": "Bo Chen"
+        }
+      ],
+      "score": {
+        "matched": 2,
+        "expected": 3,
+        "predicted": 2,
+        "missing": [
+          {
+            "type": "Status",
+            "value": "In Review"
+          }
+        ],
+        "extra": [],
+        "exact": false
+      },
+      "values_not_in_source": []
+    },
+    {
+      "id": "field_as_value",
+      "expected": [
+        {
+          "type": "Priority",
+          "value": "High"
+        },
+        {
+          "type": "Status",
+          "value": "Priority"
+        },
+        {
+          "type": "Location",
+          "value": "East Wing, Floor 2"
+        }
+      ],
+      "status": "ok",
+      "model": "Qwen/Qwen2.5-0.5B-Instruct",
+      "actual": [
+        {
+          "type": "Priority",
+          "value": "High"
+        },
+        {
+          "type": "Status",
+          "value": "Priority"
+        },
+        {
+          "type": "Location",
+          "value": "East Wing, Floor 2"
+        }
+      ],
+      "score": {
+        "matched": 3,
+        "expected": 3,
+        "predicted": 3,
+        "missing": [],
+        "extra": [],
+        "exact": true
+      },
+      "values_not_in_source": []
+    },
+    {
+      "id": "mixed_separators",
+      "expected": [
+        {
+          "type": "Region",
+          "value": "us-west-2"
+        },
+        {
+          "type": "Error rate",
+          "value": "0.05%"
+        },
+        {
+          "type": "Duration",
+          "value": "01:30:00"
+        }
+      ],
+      "status": "ok",
+      "model": "Qwen/Qwen2.5-0.5B-Instruct",
+      "actual": [
+        {
+          "type": "region",
+          "value": "us-west-2"
+        },
+        {
+          "type": "errorRate",
+          "value": "0.05%"
+        },
+        {
+          "type": "duration",
+          "value": "01:30:00"
+        }
+      ],
+      "score": {
+        "matched": 0,
+        "expected": 3,
+        "predicted": 3,
+        "missing": [
+          {
+            "type": "Duration",
+            "value": "01:30:00"
+          },
+          {
+            "type": "Error rate",
+            "value": "0.05%"
+          },
+          {
+            "type": "Region",
+            "value": "us-west-2"
+          }
+        ],
+        "extra": [
+          {
+            "type": "duration",
+            "value": "01:30:00"
+          },
+          {
+            "type": "errorRate",
+            "value": "0.05%"
+          },
+          {
+            "type": "region",
+            "value": "us-west-2"
+          }
+        ],
+        "exact": false
+      },
+      "values_not_in_source": []
+    },
+    {
+      "id": "no_pairs",
+      "expected": [],
+      "status": "ok",
+      "model": "Qwen/Qwen2.5-0.5B-Instruct",
+      "actual": [
+        {
+          "type": "deployment.rollback",
+          "value": "deployment.rollback"
+        },
+        {
+          "type": "service.recovered",
+          "value": "service.recovered"
+        }
+      ],
+      "score": {
+        "matched": 0,
+        "expected": 0,
+        "predicted": 2,
+        "missing": [],
+        "extra": [
+          {
+            "type": "deployment.rollback",
+            "value": "deployment.rollback"
+          },
+          {
+            "type": "service.recovered",
+            "value": "service.recovered"
+          }
+        ],
+        "exact": false
+      },
+      "values_not_in_source": [
+        {
+          "type": "deployment.rollback",
+          "value": "deployment.rollback"
+        },
+        {
+          "type": "service.recovered",
+          "value": "service.recovered"
+        }
+      ]
+    }
+  ],
+  "dataset": "/tmp/tensorserve-mxqncu7b/samples/extraction_evaluation.json",
+  "dataset_sha256": "8478d9d0d8ad8c8a1e04c9a000c2e5f6482723751841420ea2b97a41e5288a2f",
+  "recorded_at_utc": "2026-12-16T06:29:39.346215+00:00",
+  "model_revision_declared": null,
+  "max_tokens": 256
+}

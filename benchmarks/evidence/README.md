@@ -12,3 +12,5 @@ The directories preserve the extracted archive files unchanged. Hashes identify 
 Origin labels and archive hashes are not independent verification. See the [performance report](../../docs/performance_report.md) for scope, limitations and outstanding validation.
 
 The separately supplied [TensorServe_Load_Test.json](TensorServe_Load_Test.json) has SHA-256 `1f31c47c77f80a41ac960674c6776d7bcd9d65210012b0c72becda3f36868df1`. It contains eight trial summaries and 1,275 request records; execution context beyond those fields is operator-reported.
+
+The supplied [extraction_accuracy.json](extraction_accuracy.json) has SHA-256 `261ce959222719e5df970b2509fc6c0312c3222b261bcea0cb7fafd3ba424b15`. Its dataset hash matches the repository's six-case extraction fixture; model revision, gateway commit and hardware are not recorded.
