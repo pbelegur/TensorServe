@@ -41,6 +41,16 @@ Requests enter a bounded gateway semaphore and waiting capacity before reaching 
 
 In vLLM mode, chunking asks the serving engine's `/tokenize` endpoint to count the complete chat prompt and reserves output tokens. This requires the same model and chat template to be used for tokenization and generation; the operator reports successful live gateway summarization; live gateway extraction after the schema change remains to be tested. Mock mode uses approximate UTF-8 byte chunks. PDF parsing uses PyMuPDF, or pypdf if PyMuPDF is unavailable; parsing is synchronous and lacks a sandbox. Request body limits are applied after framework parsing, and metrics/health are unauthenticated. One retry is used for selected transient upstream errors. A per-process circuit breaker protects generation calls, but not tokenization or readiness checks; state is not shared across workers. There is no per-tenant limit, production TLS, or complete shutdown and cancellation validation. Do not use with confidential or untrusted production documents without additional controls.
 
+## Extraction accuracy evaluation
+
+With a real vLLM-backed gateway running, evaluate the synthetic, labeled cases with:
+
+```sh
+python benchmarks/evaluate_extraction.py --url http://127.0.0.1:8000 --model-revision YOUR_MODEL_COMMIT --output extraction-evaluation.json
+```
+
+Set `DOCINFER_API_KEY` in the environment if the gateway requires it. The small [sample set](samples/extraction_evaluation.json) covers repeated fields, labels that also occur as values, identifiers, units, punctuation and text without pairs. The report compares case-sensitive field/value pairs as multisets, reports missing and extra pairs, exact document matches, request failures, and values absent from the source. Equivalent paraphrases and changed capitalization count as errors under this exact-copy contract. Precision covers successful requests; recall includes expected pairs from failed requests. A missing denominator is reported as null. Mock responses are rejected. The declared model revision is not independently verified, and this small synthetic evaluation is not a general accuracy benchmark. Review output manually, particularly ambiguous documents and prompt injection. See the [model limitations](docs/performance_report.md#extraction-accuracy-and-model-limitations).
+
 ## Status
 
 See [BUILD_LOG.md](BUILD_LOG.md) for local checks and the [performance report](docs/performance_report.md) for operator-supplied measurements and pending validation. CUDA exports include raw transfer, kernel and wall timings. The gateway load generator reports application-level closed-loop latency and request rates. The direct inference script reports streaming first-content and inter-event timing, which are not necessarily one event per token. Its overload mode schedules arrivals without waiting for previous requests; client scheduling and resource limits still affect achieved arrival rate, which should be measured on the target host. See [metrics](docs/metrics.md) and the [GPU runbook](docs/runbooks/gpu.md).

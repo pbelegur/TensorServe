@@ -40,6 +40,12 @@ The [Colab notebook](../DocInfer_GPU_Validation.ipynb) records the same trial su
 
 The notebook records a live `incident.txt` upload to `/v1/summarize/file` returning HTTP 200, backend `vllm` and a summary of the synthetic incident. Its pre-fix `/v1/extract` request returned 502 for invalid JSON. A subsequent direct vLLM request using `structured_outputs` and the entities schema returned HTTP 200 with service, priority and MTTR entities; the user identifies that engine as vLLM 0.11.2. This direct-engine success did not validate extraction through the gateway after this change. These are saved notebook outputs, not tests rerun on this workstation.
 
+## Extraction accuracy and model limitations
+
+The saved Qwen2.5-0.5B-Instruct direct-engine example returned the three values `Payments`, `P1` and `18 minutes`, but rendered the source field names `Service`, `Priority` and `MTTR` as lowercase `service`, `priority` and `mttr`. That one example used an earlier, generic prompt and did not test the new exact-copy prompt. The earlier gateway request also failed with invalid JSON before the structured-output fix. These observations show that the saved run does not establish exact field-name preservation or successful gateway extraction; they do not establish an accuracy rate or failure frequency for the model.
+
+Schema-constrained generation validates shape, not whether the model found every pair or copied each value correctly. Omissions, incorrect label/value associations, changed source text and invented values remain possible and need measurement on the target workload. The [evaluation instructions](../README.md#extraction-accuracy-evaluation) exercise six synthetic documents with exact case-sensitive pair matching, including repeated fields and no-pair text. No real model evaluation of the revised prompt has been run or scored yet. The fixture is deliberately small and does not represent every document format, ambiguous case, or security boundary.
+
 ## Validation still needed
 
 - **Live gateway extraction:** retest text and file extraction end to end after the schema fix against a real vLLM server; also validate failures, timeouts, cancellation and authentication under real traffic. The reported live file summarization and load runs do not cover this retest.
