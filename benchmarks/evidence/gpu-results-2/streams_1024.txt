@@ -1,0 +1,1 @@
+{"origin":"measured","m":1024,"n":1024,"k":1024,"chunk_rows":128,"streams":4,"single_stream_ms":12.7285,"multi_stream_ms":9.48731,"max_abs_error":1.66893e-06}

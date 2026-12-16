@@ -1,0 +1,2 @@
+# Preserve operator-supplied raw benchmark evidence byte for byte.
+benchmarks/evidence/gpu-results-*/** -text

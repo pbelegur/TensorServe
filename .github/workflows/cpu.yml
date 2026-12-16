@@ -16,3 +16,8 @@ jobs:
       - run: docker compose --profile gpu --profile observability config --quiet
       - run: docker run --rm -v "${{ github.workspace }}/observability/prometheus:/etc/prometheus:ro" --entrypoint promtool prom/prometheus:v3.3.0 check config /etc/prometheus/prometheus.yml
       - run: docker run --rm -v "${{ github.workspace }}/observability/prometheus:/etc/prometheus:ro" --entrypoint promtool prom/prometheus:v3.3.0 check rules /etc/prometheus/alerts.yml
+      - name: Validate Kubernetes schemas
+        run: |
+          curl -fsSL https://github.com/yannh/kubeconform/releases/download/v0.6.7/kubeconform-linux-amd64.tar.gz | tar xz kubeconform
+          kubectl kustomize infrastructure/kubernetes/cpu | ./kubeconform -strict -summary -kubernetes-version 1.30.0
+          kubectl kustomize infrastructure/kubernetes/gpu | ./kubeconform -strict -summary -kubernetes-version 1.30.0

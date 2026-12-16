@@ -1,0 +1,93 @@
+{
+  "origin": "measured",
+  "model": "Qwen/Qwen2.5-0.5B-Instruct",
+  "model_revision": null,
+  "dtype": "torch.float16",
+  "gpu": "Tesla T4",
+  "torch_version": "2.14.1+cu130",
+  "prompts": [
+    "<|im_start|>system\nYou are Qwen, created by Alibaba Cloud. You are a helpful assistant.<|im_end|>\n<|im_start|>user\nSummarize this production incident: A Kubernetes deployment caused elevated latency. Engineers rolled back the release and restored availability.<|im_end|>\n<|im_start|>assistant\n",
+    "<|im_start|>system\nYou are Qwen, created by Alibaba Cloud. You are a helpful assistant.<|im_end|>\n<|im_start|>user\nSummarize this production incident: An AWS EC2 instance failed its health checks. Automated recovery replaced the unhealthy instance.<|im_end|>\n<|im_start|>assistant\n",
+    "<|im_start|>system\nYou are Qwen, created by Alibaba Cloud. You are a helpful assistant.<|im_end|>\n<|im_start|>user\nSummarize this production incident: A PostgreSQL database experienced connection exhaustion. Engineers introduced connection pooling.<|im_end|>\n<|im_start|>assistant\n",
+    "<|im_start|>system\nYou are Qwen, created by Alibaba Cloud. You are a helpful assistant.<|im_end|>\n<|im_start|>user\nSummarize this production incident: A Kafka consumer accumulated message lag. The team increased consumer capacity.<|im_end|>\n<|im_start|>assistant\n",
+    "<|im_start|>system\nYou are Qwen, created by Alibaba Cloud. You are a helpful assistant.<|im_end|>\n<|im_start|>user\nSummarize this production incident: An SSL certificate expired, causing HTTPS failures. Engineers renewed the certificate.<|im_end|>\n<|im_start|>assistant\n",
+    "<|im_start|>system\nYou are Qwen, created by Alibaba Cloud. You are a helpful assistant.<|im_end|>\n<|im_start|>user\nSummarize this production incident: A Redis cluster experienced high memory pressure. Engineers adjusted eviction policies.<|im_end|>\n<|im_start|>assistant\n",
+    "<|im_start|>system\nYou are Qwen, created by Alibaba Cloud. You are a helpful assistant.<|im_end|>\n<|im_start|>user\nSummarize this production incident: An application exceeded CPU limits. Kubernetes autoscaling increased the replica count.<|im_end|>\n<|im_start|>assistant\n",
+    "<|im_start|>system\nYou are Qwen, created by Alibaba Cloud. You are a helpful assistant.<|im_end|>\n<|im_start|>user\nSummarize this production incident: A CI/CD pipeline failed during deployment. Engineers restored the previous application version.<|im_end|>\n<|im_start|>assistant\n"
+  ],
+  "repeats": 3,
+  "results": [
+    {
+      "batch_size": 1,
+      "requests": 8,
+      "output_tokens_per_request": 64,
+      "median_time_seconds": 13.559609063000153,
+      "median_tokens_per_second": 37.75920069827711,
+      "peak_gpu_memory_mib": 964.35009765625,
+      "raw_times_seconds": [
+        14.929917099999784,
+        13.559609063000153,
+        13.50762475900001
+      ],
+      "raw_throughputs": [
+        34.293559473281164,
+        37.75920069827711,
+        37.90451756952006
+      ]
+    },
+    {
+      "batch_size": 2,
+      "requests": 8,
+      "output_tokens_per_request": 64,
+      "median_time_seconds": 8.119799385999613,
+      "median_tokens_per_second": 63.05574505729844,
+      "peak_gpu_memory_mib": 968.9052734375,
+      "raw_times_seconds": [
+        8.119799385999613,
+        7.759134396999798,
+        8.138279993000197
+      ],
+      "raw_throughputs": [
+        63.05574505729844,
+        65.98674205179042,
+        62.91255651567352
+      ]
+    },
+    {
+      "batch_size": 4,
+      "requests": 8,
+      "output_tokens_per_request": 64,
+      "median_time_seconds": 3.5904419660000713,
+      "median_tokens_per_second": 142.60082876938773,
+      "peak_gpu_memory_mib": 978.009765625,
+      "raw_times_seconds": [
+        3.5904419660000713,
+        4.288910078000299,
+        3.588732724000238
+      ],
+      "raw_throughputs": [
+        142.60082876938773,
+        119.37764856070837,
+        142.66874670713597
+      ]
+    },
+    {
+      "batch_size": 8,
+      "requests": 8,
+      "output_tokens_per_request": 64,
+      "median_time_seconds": 1.8361437309999928,
+      "median_tokens_per_second": 278.84527303380366,
+      "peak_gpu_memory_mib": 996.416015625,
+      "raw_times_seconds": [
+        1.8294004389999827,
+        1.8361437309999928,
+        2.038624852999874
+      ],
+      "raw_throughputs": [
+        279.8731153032181,
+        278.84527303380366,
+        251.1496900700404
+      ]
+    }
+  ]
+}

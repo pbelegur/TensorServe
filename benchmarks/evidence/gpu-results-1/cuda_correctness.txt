@@ -1,0 +1,16 @@
+Test project /content/docinfer/cuda/build
+    Start 1: irregular_tile8
+1/4 Test #1: irregular_tile8 ..................   Passed    0.31 sec
+    Start 2: irregular_tile16
+2/4 Test #2: irregular_tile16 .................   Passed    0.26 sec
+    Start 3: rectangular_tile32
+3/4 Test #3: rectangular_tile32 ...............   Passed    0.24 sec
+    Start 4: streams_irregular
+4/4 Test #4: streams_irregular ................   Passed    0.22 sec
+
+100% tests passed, 0 tests failed out of 4
+
+Label Time Summary:
+GPU    =   0.81 sec*proc (3 tests)
+
+Total Test time (real) =   1.02 sec

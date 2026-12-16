@@ -1,0 +1,8 @@
+{
+  "origin": "measured",
+  "source_commit": "275898dfec34f27fe87d6703bb1d29d92f60c3e5",
+  "source": "uploaded ZIP",
+  "model": "Qwen/Qwen2.5-0.5B-Instruct",
+  "model_revision_declared": "main",
+  "note": "ZIP contents and model revision are operator-supplied; runtime model revision is not independently verified."
+}

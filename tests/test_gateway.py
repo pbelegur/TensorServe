@@ -83,3 +83,13 @@ def test_server_tokenization_chunks(monkeypatch):
             assert ''.join(parts) == 'abcdefghijklmnopqrstuvwxyz'
             assert all(len(p) + 4 + 4 <= 20 for p in parts)
     asyncio.run(run())
+
+def test_dashboard_queue_and_file_extraction(client):
+    assert 'Document inference console' in client.get('/').text
+    queue = client.get('/v1/queue').json()
+    assert queue['active'] == queue['waiting'] == 0
+    assert queue['capacity'] >= queue['concurrency_limit']
+    response = client.post('/v1/extract/file', files={'file': ('sample.txt', b'synthetic', 'text/plain')})
+    assert response.status_code == 200
+    assert response.json()['backend'] == 'mock'
+    assert response.json()['result']['note'] == 'mock backend'

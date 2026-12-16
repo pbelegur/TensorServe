@@ -13,7 +13,8 @@ from typing import Any
 
 import httpx
 from fastapi import FastAPI, File, Header, HTTPException, Request, UploadFile
-from fastapi.responses import Response
+from fastapi.responses import Response, FileResponse
+from pathlib import Path
 from prometheus_client import CONTENT_TYPE_LATEST, Counter, Histogram, generate_latest
 from pydantic import BaseModel, Field
 from app.circuit import CircuitBreaker, CircuitOpen
@@ -57,6 +58,8 @@ class Admission:
         self.sem = asyncio.Semaphore(limit)
         self.capacity = limit + queue
         self.admitted = 0
+        self.active = 0
+        self.limit = limit
         self.lock = asyncio.Lock()
 
     @asynccontextmanager
@@ -67,7 +70,11 @@ class Admission:
             self.admitted += 1
         try:
             async with self.sem:
-                yield
+                self.active += 1
+                try:
+                    yield
+                finally:
+                    self.active -= 1
         finally:
             async with self.lock:
                 self.admitted -= 1
@@ -82,7 +89,11 @@ async def lifespan(app: FastAPI):
     finally:
         await app.state.client.aclose()
 
-app = FastAPI(title="DocInfer", lifespan=lifespan)
+app = FastAPI(title="TensorServe", lifespan=lifespan)
+
+@app.get("/", include_in_schema=False)
+async def dashboard():
+    return FileResponse(Path(__file__).parent / "static" / "index.html")
 
 @app.middleware("http")
 async def observe(request: Request, call_next):
@@ -243,6 +254,14 @@ async def metrics(): return Response(generate_latest(), media_type=CONTENT_TYPE_
 async def models(x_api_key: str | None = Header(None)):
     authorize(x_api_key); return {"models": [settings.model], "backend": settings.backend}
 
+@app.get("/v1/queue")
+async def queue_status(request: Request, x_api_key: str | None = Header(None)):
+    authorize(x_api_key)
+    admission = request.app.state.admission
+    return {"active": admission.active, "waiting": admission.admitted - admission.active,
+            "admitted": admission.admitted, "capacity": admission.capacity,
+            "concurrency_limit": admission.limit, "scope": "process"}
+
 @app.get("/v1/gpu/status")
 async def gpu_status(x_api_key: str | None = Header(None)):
     authorize(x_api_key)
@@ -274,6 +293,13 @@ async def batch(batch: Batch, request: Request, x_api_key: str | None = Header(N
 
 @app.post("/v1/summarize/file", response_model=Output)
 async def summarize_file(request: Request, file: UploadFile = File(...), x_api_key: str | None = Header(None)):
+    return await process_file(request, file, x_api_key, "summarize")
+
+@app.post("/v1/extract/file", response_model=Output)
+async def extract_file(request: Request, file: UploadFile = File(...), x_api_key: str | None = Header(None)):
+    return await process_file(request, file, x_api_key, "extract")
+
+async def process_file(request: Request, file: UploadFile, x_api_key: str | None, mode: str):
     authorize(x_api_key)
     data = await file.read(settings.max_bytes + 1)
     if len(data) > settings.max_bytes: raise HTTPException(413, "Document too large")
@@ -300,4 +326,4 @@ async def summarize_file(request: Request, file: UploadFile = File(...), x_api_k
         if not text.strip(): raise ValueError("Empty document")
     except (ValueError, UnicodeError, RuntimeError) as exc:
         raise HTTPException(422, "Invalid or unsupported document") from exc
-    return await process(request, Document(text=text), "summarize")
+    return await process(request, Document(text=text), mode)

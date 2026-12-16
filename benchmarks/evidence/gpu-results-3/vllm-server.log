@@ -1,0 +1,155 @@
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1797398346.247109    6367 cpu_feature_guard.cc:227] This TensorFlow binary is optimized to use available CPU instructions in performance-critical operations.
+To enable the following instructions: AVX2 AVX512F FMA, in other operations, rebuild TensorFlow with the appropriate compiler flags.
+INFO 12-16 05:19:20 [scheduler.py:216] Chunked prefill is enabled with max_num_batched_tokens=2048.
+[1;36m(APIServer pid=6367)[0;0m INFO 12-16 05:19:20 [api_server.py:1977] vLLM API server version 0.11.2
+[1;36m(APIServer pid=6367)[0;0m INFO 12-16 05:19:20 [utils.py:253] non-default args: {'host': '127.0.0.1', 'port': 8765, 'model': 'Qwen/Qwen2.5-0.5B-Instruct', 'dtype': 'half', 'revision': 'main', 'max_model_len': 2048, 'enforce_eager': True, 'gpu_memory_utilization': 0.8}
+[1;36m(APIServer pid=6367)[0;0m INFO 12-16 05:19:43 [model.py:631] Resolved architecture: Qwen2ForCausalLM
+[1;36m(APIServer pid=6367)[0;0m WARNING 12-16 05:19:43 [model.py:1971] Casting torch.bfloat16 to torch.float16.
+[1;36m(APIServer pid=6367)[0;0m INFO 12-16 05:19:43 [model.py:1745] Using max model len 2048
+[1;36m(APIServer pid=6367)[0;0m INFO 12-16 05:19:43 [scheduler.py:216] Chunked prefill is enabled with max_num_batched_tokens=2048.
+[1;36m(APIServer pid=6367)[0;0m INFO 12-16 05:19:43 [vllm.py:500] Cudagraph is disabled under eager mode
+[1;36m(EngineCore_DP0 pid=6632)[0;0m INFO 12-16 05:20:01 [core.py:93] Initializing a V1 LLM engine (v0.11.2) with config: model='Qwen/Qwen2.5-0.5B-Instruct', speculative_config=None, tokenizer='Qwen/Qwen2.5-0.5B-Instruct', skip_tokenizer_init=False, tokenizer_mode=auto, revision=main, tokenizer_revision=main, trust_remote_code=False, dtype=torch.float16, max_seq_len=2048, download_dir=None, load_format=auto, tensor_parallel_size=1, pipeline_parallel_size=1, data_parallel_size=1, disable_custom_all_reduce=False, quantization=None, enforce_eager=True, kv_cache_dtype=auto, device_config=cuda, structured_outputs_config=StructuredOutputsConfig(backend='auto', disable_fallback=False, disable_any_whitespace=False, disable_additional_properties=False, reasoning_parser='', reasoning_parser_plugin='', enable_in_reasoning=False), observability_config=ObservabilityConfig(show_hidden_metrics_for_version=None, otlp_traces_endpoint=None, collect_detailed_traces=None), seed=0, served_model_name=Qwen/Qwen2.5-0.5B-Instruct, enable_prefix_caching=True, enable_chunked_prefill=True, pooler_config=None, compilation_config={'level': None, 'mode': <CompilationMode.NONE: 0>, 'debug_dump_path': None, 'cache_dir': '', 'compile_cache_save_format': 'binary', 'backend': 'inductor', 'custom_ops': ['all'], 'splitting_ops': None, 'compile_mm_encoder': False, 'use_inductor': None, 'compile_sizes': [], 'inductor_compile_config': {'enable_auto_functionalized_v2': False, 'combo_kernels': True, 'benchmark_combo_kernel': True}, 'inductor_passes': {}, 'cudagraph_mode': <CUDAGraphMode.NONE: 0>, 'cudagraph_num_of_warmups': 0, 'cudagraph_capture_sizes': [], 'cudagraph_copy_inputs': False, 'cudagraph_specialize_lora': True, 'use_inductor_graph_partition': False, 'pass_config': {}, 'max_cudagraph_capture_size': 0, 'local_cache_dir': None}
+[1;36m(EngineCore_DP0 pid=6632)[0;0m ERROR 12-16 05:20:03 [fa_utils.py:64] Cannot use FA version 2 is not supported due to FA2 is only supported on devices with compute capability >= 8
+[1;36m(EngineCore_DP0 pid=6632)[0;0m INFO 12-16 05:20:04 [parallel_state.py:1208] world_size=1 rank=0 local_rank=0 distributed_init_method=tcp://172.28.0.12:37429 backend=nccl
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[1;36m(EngineCore_DP0 pid=6632)[0;0m INFO 12-16 05:20:04 [parallel_state.py:1394] rank 0 in world size 1 is assigned as DP rank 0, PP rank 0, TP rank 0, EP rank 0
+[1;36m(EngineCore_DP0 pid=6632)[0;0m INFO 12-16 05:20:05 [gpu_model_runner.py:3259] Starting to load model Qwen/Qwen2.5-0.5B-Instruct...
+[1;36m(EngineCore_DP0 pid=6632)[0;0m INFO 12-16 05:20:35 [cuda.py:418] Valid backends: ['FLASHINFER', 'TRITON_ATTN', 'FLEX_ATTENTION']
+[1;36m(EngineCore_DP0 pid=6632)[0;0m INFO 12-16 05:20:35 [cuda.py:427] Using FLASHINFER backend.
+[1;36m(EngineCore_DP0 pid=6632)[0;0m INFO 12-16 05:20:48 [weight_utils.py:441] Time spent downloading weights for Qwen/Qwen2.5-0.5B-Instruct: 11.865919 seconds
+[1;36m(EngineCore_DP0 pid=6632)[0;0m INFO 12-16 05:20:48 [weight_utils.py:481] No model.safetensors.index.json found in remote.
+[1;36m(EngineCore_DP0 pid=6632)[0;0m Loading safetensors checkpoint shards:   0% Completed | 0/1 [00:00<?, ?it/s]
+[1;36m(EngineCore_DP0 pid=6632)[0;0m Loading safetensors checkpoint shards: 100% Completed | 1/1 [00:00<00:00,  1.05it/s]
+[1;36m(EngineCore_DP0 pid=6632)[0;0m Loading safetensors checkpoint shards: 100% Completed | 1/1 [00:00<00:00,  1.05it/s]
+[1;36m(EngineCore_DP0 pid=6632)[0;0m 
+[1;36m(EngineCore_DP0 pid=6632)[0;0m INFO 12-16 05:20:49 [default_loader.py:314] Loading weights took 0.99 seconds
+[1;36m(EngineCore_DP0 pid=6632)[0;0m INFO 12-16 05:20:50 [gpu_model_runner.py:3338] Model loading took 0.9267 GiB memory and 42.979698 seconds
+[1;36m(EngineCore_DP0 pid=6632)[0;0m INFO 12-16 05:20:53 [gpu_worker.py:359] Available KV cache memory: 9.30 GiB
+[1;36m(EngineCore_DP0 pid=6632)[0;0m INFO 12-16 05:20:54 [kv_cache_utils.py:1229] GPU KV cache size: 812,784 tokens
+[1;36m(EngineCore_DP0 pid=6632)[0;0m INFO 12-16 05:20:54 [kv_cache_utils.py:1234] Maximum concurrency for 2,048 tokens per request: 396.87x
+[1;36m(EngineCore_DP0 pid=6632)[0;0m INFO 12-16 05:20:54 [kernel_warmup.py:65] Warming up FlashInfer attention.
+[1;36m(EngineCore_DP0 pid=6632)[0;0m INFO 12-16 05:23:12 [core.py:250] init engine (profile, create kv cache, warmup model) took 141.87 seconds
+[1;36m(EngineCore_DP0 pid=6632)[0;0m INFO 12-16 05:23:14 [vllm.py:500] Cudagraph is disabled under eager mode
+[1;36m(APIServer pid=6367)[0;0m [INFO] model_hosting_container_standards - decorators.py:76: [PING] Framework handler registered: ping
+[1;36m(APIServer pid=6367)[0;0m INFO:model_hosting_container_standards:[PING] Framework handler registered: ping
+[1;36m(APIServer pid=6367)[0;0m [INFO] model_hosting_container_standards.common.transforms.base_factory - base_factory.py:90: [INJECT_ADAPTER_ID] Transform decorator applied to: invocations
+[1;36m(APIServer pid=6367)[0;0m INFO:model_hosting_container_standards.common.transforms.base_factory:[INJECT_ADAPTER_ID] Transform decorator applied to: invocations
+[1;36m(APIServer pid=6367)[0;0m [INFO] model_hosting_container_standards.common.transforms.base_factory - base_factory.py:115: [INJECT_ADAPTER_ID] Registered transform handler for invocations
+[1;36m(APIServer pid=6367)[0;0m INFO:model_hosting_container_standards.common.transforms.base_factory:[INJECT_ADAPTER_ID] Registered transform handler for invocations
+[1;36m(APIServer pid=6367)[0;0m [INFO] model_hosting_container_standards.common.transforms.base_factory - base_factory.py:90: [STATEFUL_SESSION_MANAGER] Transform decorator applied to: decorated_func
+[1;36m(APIServer pid=6367)[0;0m INFO:model_hosting_container_standards.common.transforms.base_factory:[STATEFUL_SESSION_MANAGER] Transform decorator applied to: decorated_func
+[1;36m(APIServer pid=6367)[0;0m [INFO] model_hosting_container_standards.common.transforms.base_factory - base_factory.py:115: [STATEFUL_SESSION_MANAGER] Registered transform handler for decorated_func
+[1;36m(APIServer pid=6367)[0;0m INFO:model_hosting_container_standards.common.transforms.base_factory:[STATEFUL_SESSION_MANAGER] Registered transform handler for decorated_func
+[1;36m(APIServer pid=6367)[0;0m [INFO] model_hosting_container_standards - decorators.py:76: [INVOKE] Framework handler registered: decorated_func
+[1;36m(APIServer pid=6367)[0;0m INFO:model_hosting_container_standards:[INVOKE] Framework handler registered: decorated_func
+[1;36m(APIServer pid=6367)[0;0m [INFO] model_hosting_container_standards - __init__.py:127: Starting SageMaker bootstrap process
+[1;36m(APIServer pid=6367)[0;0m INFO:model_hosting_container_standards:Starting SageMaker bootstrap process
+[1;36m(APIServer pid=6367)[0;0m [INFO] model_hosting_container_standards - registry.py:109: [REGISTRY] Middleware resolution and registration complete
+[1;36m(APIServer pid=6367)[0;0m INFO:model_hosting_container_standards:[REGISTRY] Middleware resolution and registration complete
+[1;36m(APIServer pid=6367)[0;0m [INFO] model_hosting_container_standards - core.py:100: [MIDDLEWARE_LOADER] Middleware stack rebuilt successfully
+[1;36m(APIServer pid=6367)[0;0m INFO:model_hosting_container_standards:[MIDDLEWARE_LOADER] Middleware stack rebuilt successfully
+[1;36m(APIServer pid=6367)[0;0m [INFO] model_hosting_container_standards - core.py:102: [MIDDLEWARE_LOADER] Processed 3 middlewares
+[1;36m(APIServer pid=6367)[0;0m INFO:model_hosting_container_standards:[MIDDLEWARE_LOADER] Processed 3 middlewares
+[1;36m(APIServer pid=6367)[0;0m [WARNING] model_hosting_container_standards.common.custom_code_ref_resolver.function_loader - function_loader.py:73: Failed to load function from spec 'model:custom_sagemaker_invocation_handler': HandlerFileNotFoundError: File '/opt/ml/model/model.py' not found in search paths: ['/opt/ml/model/']
+[1;36m(APIServer pid=6367)[0;0m WARNING:model_hosting_container_standards.common.custom_code_ref_resolver.function_loader:Failed to load function from spec 'model:custom_sagemaker_invocation_handler': HandlerFileNotFoundError: File '/opt/ml/model/model.py' not found in search paths: ['/opt/ml/model/']
+[1;36m(APIServer pid=6367)[0;0m [WARNING] model_hosting_container_standards.common.custom_code_ref_resolver.function_loader - function_loader.py:73: Failed to load function from spec 'model:custom_sagemaker_ping_handler': HandlerFileNotFoundError: File '/opt/ml/model/model.py' not found in search paths: ['/opt/ml/model/']
+[1;36m(APIServer pid=6367)[0;0m WARNING:model_hosting_container_standards.common.custom_code_ref_resolver.function_loader:Failed to load function from spec 'model:custom_sagemaker_ping_handler': HandlerFileNotFoundError: File '/opt/ml/model/model.py' not found in search paths: ['/opt/ml/model/']
+[1;36m(APIServer pid=6367)[0;0m [INFO] model_hosting_container_standards.sagemaker.sagemaker_router - sagemaker_router.py:93: Creating SageMaker router with unified route resolver
+[1;36m(APIServer pid=6367)[0;0m INFO:model_hosting_container_standards.sagemaker.sagemaker_router:Creating SageMaker router with unified route resolver
+[1;36m(APIServer pid=6367)[0;0m [INFO] model_hosting_container_standards.common.fastapi.routing - routing.py:172: Creating router with prefix='', tags=['sagemaker']
+[1;36m(APIServer pid=6367)[0;0m INFO:model_hosting_container_standards.common.fastapi.routing:Creating router with prefix='', tags=['sagemaker']
+[1;36m(APIServer pid=6367)[0;0m [INFO] model_hosting_container_standards.common.fastapi.routing - routing.py:110: Mounting 2 handlers to router
+[1;36m(APIServer pid=6367)[0;0m INFO:model_hosting_container_standards.common.fastapi.routing:Mounting 2 handlers to router
+[1;36m(APIServer pid=6367)[0;0m [INFO] model_hosting_container_standards.common.fastapi.routing - routing.py:184: Router created with 0 routes
+[1;36m(APIServer pid=6367)[0;0m INFO:model_hosting_container_standards.common.fastapi.routing:Router created with 0 routes
+[1;36m(APIServer pid=6367)[0;0m [INFO] model_hosting_container_standards.sagemaker.sagemaker_router - sagemaker_router.py:101: SageMaker router created successfully with 0 routes
+[1;36m(APIServer pid=6367)[0;0m INFO:model_hosting_container_standards.sagemaker.sagemaker_router:SageMaker router created successfully with 0 routes
+[1;36m(APIServer pid=6367)[0;0m [INFO] model_hosting_container_standards.common.fastapi.routing - routing.py:287: Including router with conflict detection
+[1;36m(APIServer pid=6367)[0;0m INFO:model_hosting_container_standards.common.fastapi.routing:Including router with conflict detection
+[1;36m(APIServer pid=6367)[0;0m [INFO] model_hosting_container_standards.common.fastapi.routing - routing.py:305: Successfully included router with 0 routes
+[1;36m(APIServer pid=6367)[0;0m INFO:model_hosting_container_standards.common.fastapi.routing:Successfully included router with 0 routes
+[1;36m(APIServer pid=6367)[0;0m [INFO] model_hosting_container_standards - __init__.py:139: SageMaker bootstrap completed successfully
+[1;36m(APIServer pid=6367)[0;0m INFO:model_hosting_container_standards:SageMaker bootstrap completed successfully
+[1;36m(APIServer pid=6367)[0;0m INFO 12-16 05:23:15 [api_server.py:1725] Supported tasks: ['generate']
+[1;36m(APIServer pid=6367)[0;0m WARNING 12-16 05:23:15 [model.py:1568] Default sampling parameters have been overridden by the model's Hugging Face generation config recommended from the model creator. If this is not intended, please relaunch vLLM instance with `--generation-config vllm`.
+[1;36m(APIServer pid=6367)[0;0m INFO 12-16 05:23:15 [serving_responses.py:154] Using default chat sampling params from model: {'repetition_penalty': 1.1, 'temperature': 0.7, 'top_k': 20, 'top_p': 0.8}
+[1;36m(APIServer pid=6367)[0;0m INFO 12-16 05:23:15 [serving_chat.py:131] Using default chat sampling params from model: {'repetition_penalty': 1.1, 'temperature': 0.7, 'top_k': 20, 'top_p': 0.8}
+[1;36m(APIServer pid=6367)[0;0m INFO 12-16 05:23:15 [serving_completion.py:73] Using default completion sampling params from model: {'repetition_penalty': 1.1, 'temperature': 0.7, 'top_k': 20, 'top_p': 0.8}
+[1;36m(APIServer pid=6367)[0;0m INFO 12-16 05:23:15 [serving_chat.py:131] Using default chat sampling params from model: {'repetition_penalty': 1.1, 'temperature': 0.7, 'top_k': 20, 'top_p': 0.8}
+[1;36m(APIServer pid=6367)[0;0m INFO 12-16 05:23:15 [api_server.py:2052] Starting vLLM API server 0 on http://127.0.0.1:8765
+[1;36m(APIServer pid=6367)[0;0m INFO 12-16 05:23:15 [launcher.py:38] Available routes are:
+[1;36m(APIServer pid=6367)[0;0m INFO 12-16 05:23:15 [launcher.py:46] Route: /openapi.json, Methods: GET, HEAD
+[1;36m(APIServer pid=6367)[0;0m INFO 12-16 05:23:15 [launcher.py:46] Route: /docs, Methods: GET, HEAD
+[1;36m(APIServer pid=6367)[0;0m INFO 12-16 05:23:15 [launcher.py:46] Route: /docs/oauth2-redirect, Methods: GET, HEAD
+[1;36m(APIServer pid=6367)[0;0m INFO 12-16 05:23:15 [launcher.py:46] Route: /redoc, Methods: GET, HEAD
+[1;36m(APIServer pid=6367)[0;0m INFO 12-16 05:23:15 [launcher.py:46] Route: /health, Methods: GET
+[1;36m(APIServer pid=6367)[0;0m INFO 12-16 05:23:15 [launcher.py:46] Route: /load, Methods: GET
+[1;36m(APIServer pid=6367)[0;0m INFO 12-16 05:23:15 [launcher.py:46] Route: /tokenize, Methods: POST
+[1;36m(APIServer pid=6367)[0;0m INFO 12-16 05:23:15 [launcher.py:46] Route: /detokenize, Methods: POST
+[1;36m(APIServer pid=6367)[0;0m INFO 12-16 05:23:15 [launcher.py:46] Route: /v1/models, Methods: GET
+[1;36m(APIServer pid=6367)[0;0m INFO 12-16 05:23:15 [launcher.py:46] Route: /version, Methods: GET
+[1;36m(APIServer pid=6367)[0;0m INFO 12-16 05:23:15 [launcher.py:46] Route: /v1/responses, Methods: POST
+[1;36m(APIServer pid=6367)[0;0m INFO 12-16 05:23:15 [launcher.py:46] Route: /v1/responses/{response_id}, Methods: GET
+[1;36m(APIServer pid=6367)[0;0m INFO 12-16 05:23:15 [launcher.py:46] Route: /v1/responses/{response_id}/cancel, Methods: POST
+[1;36m(APIServer pid=6367)[0;0m INFO 12-16 05:23:15 [launcher.py:46] Route: /v1/messages, Methods: POST
+[1;36m(APIServer pid=6367)[0;0m INFO 12-16 05:23:15 [launcher.py:46] Route: /v1/chat/completions, Methods: POST
+[1;36m(APIServer pid=6367)[0;0m INFO 12-16 05:23:15 [launcher.py:46] Route: /v1/completions, Methods: POST
+[1;36m(APIServer pid=6367)[0;0m INFO 12-16 05:23:15 [launcher.py:46] Route: /v1/embeddings, Methods: POST
+[1;36m(APIServer pid=6367)[0;0m INFO 12-16 05:23:15 [launcher.py:46] Route: /pooling, Methods: POST
+[1;36m(APIServer pid=6367)[0;0m INFO 12-16 05:23:15 [launcher.py:46] Route: /classify, Methods: POST
+[1;36m(APIServer pid=6367)[0;0m INFO 12-16 05:23:15 [launcher.py:46] Route: /score, Methods: POST
+[1;36m(APIServer pid=6367)[0;0m INFO 12-16 05:23:15 [launcher.py:46] Route: /v1/score, Methods: POST
+[1;36m(APIServer pid=6367)[0;0m INFO 12-16 05:23:15 [launcher.py:46] Route: /v1/audio/transcriptions, Methods: POST
+[1;36m(APIServer pid=6367)[0;0m INFO 12-16 05:23:15 [launcher.py:46] Route: /v1/audio/translations, Methods: POST
+[1;36m(APIServer pid=6367)[0;0m INFO 12-16 05:23:15 [launcher.py:46] Route: /rerank, Methods: POST
+[1;36m(APIServer pid=6367)[0;0m INFO 12-16 05:23:15 [launcher.py:46] Route: /v1/rerank, Methods: POST
+[1;36m(APIServer pid=6367)[0;0m INFO 12-16 05:23:15 [launcher.py:46] Route: /v2/rerank, Methods: POST
+[1;36m(APIServer pid=6367)[0;0m INFO 12-16 05:23:15 [launcher.py:46] Route: /scale_elastic_ep, Methods: POST
+[1;36m(APIServer pid=6367)[0;0m INFO 12-16 05:23:15 [launcher.py:46] Route: /is_scaling_elastic_ep, Methods: POST
+[1;36m(APIServer pid=6367)[0;0m INFO 12-16 05:23:15 [launcher.py:46] Route: /inference/v1/generate, Methods: POST
+[1;36m(APIServer pid=6367)[0;0m INFO 12-16 05:23:15 [launcher.py:46] Route: /ping, Methods: GET
+[1;36m(APIServer pid=6367)[0;0m INFO 12-16 05:23:15 [launcher.py:46] Route: /ping, Methods: POST
+[1;36m(APIServer pid=6367)[0;0m INFO 12-16 05:23:15 [launcher.py:46] Route: /invocations, Methods: POST
+[1;36m(APIServer pid=6367)[0;0m INFO 12-16 05:23:15 [launcher.py:46] Route: /metrics, Methods: GET
+[1;36m(APIServer pid=6367)[0;0m INFO:     Started server process [6367]
+[1;36m(APIServer pid=6367)[0;0m INFO:     Waiting for application startup.
+[1;36m(APIServer pid=6367)[0;0m INFO:     Application startup complete.
+[1;36m(APIServer pid=6367)[0;0m INFO:     127.0.0.1:58994 - "GET /health HTTP/1.1" 200 OK
+[1;36m(APIServer pid=6367)[0;0m /usr/local/lib/python3.13/dist-packages/pydantic/_internal/_generate_schema.py:2422: UnsupportedFieldAttributeWarning: The 'deprecated' attribute with value 'max_tokens is deprecated in favor of the max_completion_tokens field' was provided to the `Field()` function, which has no effect in the context it was used. 'deprecated' is field-specific metadata, and can only be attached to a model field using `Annotated` metadata or by assignment. This may have happened because an `Annotated` type alias using the `type` statement was used, or if the `Field()` function was attached to a single member of a union type.
+[1;36m(APIServer pid=6367)[0;0m   warnings.warn(
+[1;36m(APIServer pid=6367)[0;0m INFO 12-16 05:23:18 [chat_utils.py:557] Detected the chat template content format to be 'string'. You can set `--chat-template-content-format` to override this.
+[1;36m(APIServer pid=6367)[0;0m INFO:     127.0.0.1:59004 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+[1;36m(APIServer pid=6367)[0;0m INFO:     127.0.0.1:59012 - "GET /metrics HTTP/1.1" 200 OK
+[1;36m(APIServer pid=6367)[0;0m INFO:     127.0.0.1:59036 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+[1;36m(APIServer pid=6367)[0;0m INFO:     127.0.0.1:59016 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+[1;36m(APIServer pid=6367)[0;0m INFO:     127.0.0.1:59020 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+[1;36m(APIServer pid=6367)[0;0m INFO:     127.0.0.1:59052 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+[1;36m(APIServer pid=6367)[0;0m INFO:     127.0.0.1:59074 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+[1;36m(APIServer pid=6367)[0;0m INFO:     127.0.0.1:59066 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+[1;36m(APIServer pid=6367)[0;0m INFO:     127.0.0.1:59088 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+[1;36m(APIServer pid=6367)[0;0m INFO:     127.0.0.1:59096 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+[1;36m(APIServer pid=6367)[0;0m INFO:     127.0.0.1:59112 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+[1;36m(APIServer pid=6367)[0;0m INFO:     127.0.0.1:59118 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+[1;36m(APIServer pid=6367)[0;0m INFO:     127.0.0.1:59128 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+[1;36m(APIServer pid=6367)[0;0m INFO:     127.0.0.1:59132 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+[1;36m(APIServer pid=6367)[0;0m INFO:     127.0.0.1:59140 - "GET /metrics HTTP/1.1" 200 OK
+[1;36m(APIServer pid=6367)[0;0m INFO:     127.0.0.1:59150 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+[1;36m(APIServer pid=6367)[0;0m INFO:     127.0.0.1:59166 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+[1;36m(APIServer pid=6367)[0;0m INFO:     127.0.0.1:59182 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+[1;36m(APIServer pid=6367)[0;0m INFO:     127.0.0.1:59196 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+[1;36m(APIServer pid=6367)[0;0m INFO:     127.0.0.1:59202 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+[1;36m(APIServer pid=6367)[0;0m INFO:     127.0.0.1:59200 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+[1;36m(APIServer pid=6367)[0;0m INFO:     127.0.0.1:59218 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+[1;36m(APIServer pid=6367)[0;0m INFO:     127.0.0.1:59228 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+[1;36m(APIServer pid=6367)[0;0m INFO:     127.0.0.1:59244 - "GET /metrics HTTP/1.1" 200 OK
+[1;36m(APIServer pid=6367)[0;0m INFO 12-16 05:23:20 [launcher.py:110] Shutting down FastAPI HTTP server.
+[rank0]:[W1216 05:23:20.363846772 ProcessGroupNCCL.cpp:1524] Warning: WARNING: destroy_process_group() was not called before program exit, which can leak resources. For more info, please see https://pytorch.org/docs/stable/distributed.html#shutdown (function operator())
+[1;36m(APIServer pid=6367)[0;0m INFO:     Shutting down
+[1;36m(APIServer pid=6367)[0;0m INFO:     Waiting for application shutdown.
+[1;36m(APIServer pid=6367)[0;0m INFO:     Application shutdown complete.

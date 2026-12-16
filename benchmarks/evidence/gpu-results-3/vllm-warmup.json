@@ -1,0 +1,51 @@
+{
+  "origin": "measured",
+  "model": "Qwen/Qwen2.5-0.5B-Instruct",
+  "revision": "main",
+  "dtype": "float16",
+  "prompt_sha256": "f363d30a614a5d5c6d972138128c75515fea2acbf5e10e5da4ce55fa4961353f",
+  "manifest_sha256": null,
+  "max_tokens": 128,
+  "sampling": "greedy",
+  "metadata_source": "operator-declared; verify against engine configuration",
+  "runtime_revision": "unverified",
+  "runtime_precision": "unverified",
+  "elapsed_seconds": 1.7971938849998423,
+  "pattern": "steady",
+  "concurrency": 1,
+  "summary": {
+    "count": 1,
+    "success_count": 1,
+    "error_count": 0,
+    "requests_per_second": 0.5564229927257335,
+    "success_per_second": 0.5564229927257335,
+    "p50_seconds": 1.7969853930001136,
+    "p95_seconds": 1.7969853930001136,
+    "p99_seconds": 1.7969853930001136,
+    "ttft_p50_seconds": 1.6160433679999642,
+    "ttft_p95_seconds": 1.6160433679999642,
+    "inter_event_p50_seconds": 0.020182088999945336,
+    "output_tokens_per_second": 3.8949609490801347
+  },
+  "requests": [
+    {
+      "index": 0,
+      "status": "ok",
+      "elapsed_seconds": 1.7969853930001136,
+      "ttft_seconds": 1.6160433679999642,
+      "inter_event_seconds": [
+        0.07944639300012568,
+        0.019664536999925986,
+        0.019794746000115993,
+        0.020182088999945336,
+        0.02097545399988121
+      ],
+      "content_events": 6,
+      "usage": {
+        "prompt_tokens": 43,
+        "total_tokens": 50,
+        "completion_tokens": 7
+      }
+    }
+  ]
+}

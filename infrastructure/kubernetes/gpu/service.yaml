@@ -1,0 +1,7 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: docinfer-vllm
+spec:
+  selector: {app: docinfer-vllm}
+  ports: [{port: 8000, targetPort: http}]
