@@ -70,3 +70,7 @@ Render configurations with `kubectl kustomize infrastructure/kubernetes/cpu` or 
 ## Native GPU validation / Colab
 
 On an existing compatible Linux CUDA host or a Colab runtime with a GPU and `nvcc`, install CMake and the Python requirements, then run `bash scripts/native_gpu_validation.sh`. It records hardware/toolchain details, compiles and tests the existing CUDA examples, compares pageable and pinned transfers, and records single versus multi-stream execution. It does not claim overlap from timings alone. To also check a separately started, compatible vLLM server, set `VLLM_URL` and `DOCINFER_MODEL` before running the script. It checks for successful streaming content and saves engine metrics; missing metrics remain unavailable. Colab GPU availability is not guaranteed. See [GPU runbook](docs/runbooks/gpu.md) and [test report](docs/test_report.md).
+
+## Architecture Diagram
+<img width="2200" height="1375" alt="image" src="https://github.com/user-attachments/assets/8389f2c6-fad1-45b0-8dec-b4bcf2300253" />
+
