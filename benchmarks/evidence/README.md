@@ -10,3 +10,5 @@ The directories preserve the extracted archive files unchanged. Hashes identify 
 | DocInfer_GPU_results (3).zip | [3](gpu-results-3/) | `9c2456733e213b8f7bdfe6b9598134a63379b5180a279cbc6cd31f5e35085ff2` |
 
 Origin labels and archive hashes are not independent verification. See the [performance report](../../docs/performance_report.md) for scope, limitations and outstanding validation.
+
+The separately supplied [TensorServe_Load_Test.json](TensorServe_Load_Test.json) has SHA-256 `1f31c47c77f80a41ac960674c6776d7bcd9d65210012b0c72becda3f36868df1`. It contains eight trial summaries and 1,275 request records; execution context beyond those fields is operator-reported.

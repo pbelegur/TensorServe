@@ -4,7 +4,7 @@ These operator-supplied artifacts record experiments on a Tesla T4 (15,360 MiB),
 
 ## CUDA matrix multiplication
 
-For the 1024 ? 1024 ? 1024 run, 20 samples per method with pageable memory yielded the following medians from [matmul_1024.json](../benchmarks/evidence/gpu-results-2/matmul_1024.json):
+For the 1024 × 1024 × 1024 run, 20 samples per method with pageable memory yielded the following medians from [matmul_1024.json](../benchmarks/evidence/gpu-results-2/matmul_1024.json):
 
 | Method | Kernel ms | Host to device ms | Device to host ms | End-to-end ms |
 | --- | ---: | ---: | ---: | ---: |
@@ -21,10 +21,29 @@ The CPU reference is 4044.15 ms; CPU reference and GPU kernel timings cover diff
 
 The [raw run](../benchmarks/evidence/gpu-results-3/vllm-1.json) records 20 successful direct vLLM requests at concurrency 4 over 1.013 seconds: 19.74 requests/s, 138.15 output tokens/s, p50 196.63 ms and p95 220.83 ms. It used Qwen/Qwen2.5-0.5B-Instruct, a 128-token output limit, greedy sampling, and a short prompt; recorded completions were seven tokens each. One warmup request was recorded. The server log reports vLLM 0.11.2 and FP16, while the artifact labels runtime precision and revision unverified; revision `main` is mutable. Timestamp and provenance are operator-supplied. This is a short direct engine run, not a gateway, sustained concurrency, production capacity or reliability result. TTFT and streaming inter-event samples are in the raw data; events are not necessarily individual tokens.
 
+## Live gateway load test
+
+The operator-supplied [raw load test](../benchmarks/evidence/TensorServe_Load_Test.json) contains eight trials, two per concurrency level, each targeting 30 seconds (observed durations 30.21–31.07 seconds). All 1,275 recorded requests succeeded with zero failures. Each trial is shown separately; these rates and percentiles are not pooled.
+
+| Concurrency | Trial | Successful requests | Requests/s | p50 ms | p95 ms | p99 ms |
+| ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| 1 | 1 | 63 | 2.08 | 447.76 | 563.44 | 943.19 |
+| 1 | 2 | 65 | 2.15 | 442.67 | 589.56 | 759.98 |
+| 2 | 1 | 120 | 3.97 | 477.42 | 639.04 | 659.71 |
+| 2 | 2 | 120 | 3.97 | 480.44 | 643.20 | 700.67 |
+| 4 | 1 | 225 | 7.43 | 508.28 | 679.50 | 725.29 |
+| 4 | 2 | 225 | 7.39 | 509.58 | 685.31 | 748.30 |
+| 8 | 1 | 227 | 7.31 | 1017.17 | 1326.40 | 1375.15 |
+| 8 | 2 | 230 | 7.43 | 1007.66 | 1309.60 | 1525.70 |
+
+The [Colab notebook](../DocInfer_GPU_Validation.ipynb) records the same trial summaries and shows a native Tesla T4 runtime, Qwen/Qwen2.5-0.5B-Instruct, the gateway `/v1/summarize` endpoint, a synthetic incident prompt, a 128-token output limit, and gateway concurrency 4 with queue 8. The raw JSON itself contains only status, latency and summaries. The model revision was configured as mutable `main`; an independently verified immutable revision, actual output token counts and load-test warmup are not recorded. These short closed-loop trials are workload-specific, not a general capacity or reliability guarantee. They do not measure extraction correctness.
+
+The notebook records a live `incident.txt` upload to `/v1/summarize/file` returning HTTP 200, backend `vllm` and a summary of the synthetic incident. Its pre-fix `/v1/extract` request returned 502 for invalid JSON. A subsequent direct vLLM request using `structured_outputs` and the entities schema returned HTTP 200 with service, priority and MTTR entities; the user identifies that engine as vLLM 0.11.2. This direct-engine success did not validate extraction through the gateway after this change. These are saved notebook outputs, not tests rerun on this workstation.
+
 ## Validation still needed
 
-- **Live gateway:** exercise tokenization, chunking, summarization and extraction end to end against the actual configured vLLM server; validate errors, timeouts, cancellation and authentication under real traffic.
-- **Sustained GPU load:** repeat longer concurrency and overload sweeps with pinned model revision, workload, warmup and independent trials; collect gateway latency, errors, GPU utilization, VRAM and KV-cache samples, and examine tail latency and recovery.
+- **Live gateway extraction:** retest text and file extraction end to end after the schema fix against a real vLLM server; also validate failures, timeouts, cancellation and authentication under real traffic. The reported live file summarization and load runs do not cover this retest.
+- **Further GPU load:** repeat longer concurrency and overload sweeps with pinned model revision, workload, warmup and independent trials; collect gateway latency, errors, GPU utilization, VRAM and KV-cache samples, and examine tail latency and recovery.
 - Validate the supplied Docker and Kubernetes configurations on the target hardware; compare PyTorch and vLLM only with matched workloads and methodology. Validate CUDA stream overlap with a profiler. Theoretical KV estimates in `benchmarks/kv_cache.py` are not observed cache occupancy.
 
 ## Local CPU mock

@@ -5,6 +5,7 @@ services:
       dockerfile: infrastructure/docker/Dockerfile
     environment:
       DOCINFER_BACKEND: ${DOCINFER_BACKEND:-mock}
+      DOCINFER_STRUCTURED_OUTPUT: ${DOCINFER_STRUCTURED_OUTPUT:-guided_json}
       DOCINFER_API_KEY: ${DOCINFER_API_KEY:-}
       DOCINFER_MODEL: ${DOCINFER_MODEL:-Qwen/Qwen2.5-0.5B-Instruct}
       DOCINFER_CONTEXT: ${DOCINFER_CONTEXT:-4096}

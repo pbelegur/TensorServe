@@ -1,2 +1,3 @@
 # Preserve operator-supplied raw benchmark evidence byte for byte.
 benchmarks/evidence/gpu-results-*/** -text
+benchmarks/evidence/TensorServe_Load_Test.json -text
